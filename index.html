@@ -3,290 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infografía Interactiva: Propuesta de Valor WAU</title>
-    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-    <script src="[https://cdn.jsdelivr.net/npm/chart.js](https://cdn.jsdelivr.net/npm/chart.js)"></script>
-    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-    <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap)" rel="stylesheet">
-    <!-- Visualization & Content Choices: 
-        - 3 Ejes (Estrategia, Ventas, Comunicación): Goal: Organizar/Comparar. Viz/Presentation Method: Gráfico de Donut. Interaction: Tooltips al pasar el ratón. Justification: Representa visualmente cómo 3 partes forman un todo sistémico, lo cual es central en la propuesta de WAU. Library/Method: Chart.js (Canvas).
-        - Método de Intervención (4 Fases): Goal: Organizar/Mostrar Proceso. Viz/Presentation Method: Diagrama de Flujo Horizontal con tarjetas. Interaction: Sutil efecto de hover en las tarjetas. Justification: Un diagrama de flujo es la forma más intuitiva de mostrar un proceso secuencial en el tiempo. Library/Method: HTML/CSS con Tailwind (Flexbox).
-        - Diferenciales: Goal: Informar. Viz/Presentation Method: Tarjetas de íconos. Interaction: Ninguna. Justification: Las tarjetas con íconos (Unicode) permiten una digestión rápida de los puntos clave de venta. Library/Method: HTML/CSS con Tailwind.
-        - Herramientas y Frameworks: Goal: Informar/Demostrar Profundidad. Viz/Presentation Method: Gráfico de Burbujas. Interaction: Tooltips. Justification: Una nube de burbujas es más dinámica y visualmente atractiva que una larga lista, transmitiendo la amplitud de su experiencia. Se aplicará el ajuste de texto para etiquetas largas. Library/Method: Chart.js (Canvas).
-        - Problemas que Resuelven: Goal: Informar. Viz/Presentation Method: Lista destacada. Interaction: Ninguna. Justification: Una lista clara y directa comunica eficazmente los puntos de dolor que la empresa aborda. Library/Method: HTML/CSS con Tailwind.
-    -->
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f9fa;
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 400px;
-            max-height: 500px;
-        }
-        @media (max-width: 768px) {
-            .chart-container {
-                height: 350px;
-                max-height: 400px;
-            }
-        }
-        .brand-text-dark { color: #073B4C; }
-        .brand-text-blue { color: #118AB2; }
-        .brand-bg-blue { background-color: #118AB2; }
-        .brand-bg-green { background-color: #06D6A0; }
-        .brand-bg-yellow { background-color: #FFD166; }
-        .brand-bg-red { background-color: #FF6B6B; }
-        .brand-text-light { color: #f8f9fa; }
-    </style>
+    <title>WAU | Business Consulting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="brand-text-dark">
+<body>
+    <header id="hero"> <!-- Changed header to #hero as per CSS -->
+        <h1>Servimos a los que están listos para cambiar.</h1>
+        <p class="subfrase">Transformamos organizaciones desde adentro: estrategia clara, ventas con tracción, equipos alineados.</p>
+        <button class="btn btn-primary">Impulsá tu crecimiento</button>
+        <a href="#como-lo-hacemos" id="explore-button" class="btn btn-secondary">Explorar cómo lo hacemos</a>
+    </header>
 
-    <div class="container mx-auto px-4 md:px-8 py-12">
+    <section id="propuesta-valor">
+        <div class="container">
+            <h2>Nuestra propuesta</h2>
+            <p>WAU transforma cómo las empresas piensan, venden y se comunican. Alineamos tres sistemas críticos: estrategia, ventas y comunicación interna. Lo hacemos con metodología propia, herramientas de clase mundial y ejecución real.</p>
+        </div>
+    </section>
 
-        <header class="text-center mb-16">
-            <h1 class="text-5xl md:text-7xl font-black brand-text-dark uppercase tracking-wide">WAU</h1>
-            <p class="text-xl md:text-2xl font-semibold brand-text-blue mt-2">Transformamos la forma en que las organizaciones piensan, venden y se comunican.</p>
-        </header>
-
-        <section class="mb-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold">Un Enfoque Sistémico</h2>
-                <p class="mt-3 text-lg max-w-3xl mx-auto">Integramos tres sistemas críticos que suelen estar desalineados para potenciar los resultados. Cada parte es esencial para el todo.</p>
-            </div>
-            <div class="chart-container">
-                <canvas id="sistemasChart"></canvas>
-            </div>
-        </section>
-
-        <section class="mb-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold">Nuestro Método de Intervención</h2>
-                <p class="mt-3 text-lg max-w-3xl mx-auto">Un proceso claro de 12 semanas para convertir la intención en ejecución real y sostenible.</p>
-            </div>
-            <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-0">
-                <div class="flex-1 text-center p-6 bg-white rounded-lg shadow-md m-2">
-                    <div class="text-3xl font-bold brand-text-blue">Fase 1</div>
-                    <div class="font-semibold mt-2">Diagnóstico y Estrategia</div>
-                    <div class="text-sm text-gray-500">(Semanas 1-2)</div>
+    <section id="como-lo-hacemos">
+        <div class="container">
+            <h2>Cómo lo hacemos</h2>
+            <div class="icon-grid">
+                <div class="icon-item">
+                    <span class="icon-placeholder">🔍</span>
+                    <h3>Diagnóstico profundo</h3>
                 </div>
-                <div class="hidden md:block text-2xl font-bold brand-text-blue mx-4">→</div>
-                <div class="flex-1 text-center p-6 bg-white rounded-lg shadow-md m-2">
-                    <div class="text-3xl font-bold brand-text-blue">Fase 2</div>
-                    <div class="font-semibold mt-2">Diseño de Procesos</div>
-                    <div class="text-sm text-gray-500">(Semanas 3-6)</div>
+                <div class="icon-item">
+                    <span class="icon-placeholder">🛠</span>
+                    <h3>Diseño colaborativo</h3>
                 </div>
-                <div class="hidden md:block text-2xl font-bold brand-text-blue mx-4">→</div>
-                <div class="flex-1 text-center p-6 bg-white rounded-lg shadow-md m-2">
-                    <div class="text-3xl font-bold brand-text-blue">Fase 3</div>
-                    <div class="font-semibold mt-2">Ejecución Colaborativa</div>
-                    <div class="text-sm text-gray-500">(Semanas 7-10)</div>
+                <div class="icon-item">
+                    <span class="icon-placeholder">🚀</span>
+                    <h3>Ejecución en campo</h3>
                 </div>
-                <div class="hidden md:block text-2xl font-bold brand-text-blue mx-4">→</div>
-                <div class="flex-1 text-center p-6 bg-white rounded-lg shadow-md m-2">
-                    <div class="text-3xl font-bold brand-text-blue">Fase 4</div>
-                    <div class="font-semibold mt-2">Autonomía y Mejora</div>
-                    <div class="text-sm text-gray-500">(Semanas 11-12)</div>
+                <div class="icon-item">
+                    <span class="icon-placeholder">♻️</span>
+                    <h3>Sistematización para autonomía</h3>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="mb-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold">¿Por qué WAU es Diferente?</h2>
-                 <p class="mt-3 text-lg max-w-3xl mx-auto">No solo damos recomendaciones, creamos sistemas y los implementamos contigo.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="p-6 bg-white rounded-lg shadow-lg text-center">
-                    <div class="text-4xl mb-3">🤝</div>
-                    <h3 class="text-xl font-bold mb-2">Implementación Real</h3>
-                    <p>No dejamos una PPT. Bajamos al terreno y ejecutamos con los equipos para asegurar que el cambio suceda.</p>
+    <section id="ejes-wau">
+        <div class="container">
+            <h2>Los 3 Ejes WAU</h2>
+            <div class="axes-container">
+                <div class="axis-block">
+                    <h3>Estrategia</h3>
+                <p>Diseñamos objetivos claros, procesos optimizados y tableros accionables.</p>
                 </div>
-                <div class="p-6 bg-white rounded-lg shadow-lg text-center">
-                    <div class="text-4xl mb-3">🧬</div>
-                    <h3 class="text-xl font-bold mb-2">Metodología Híbrida</h3>
-                    <p>Combinamos nuestro método propio con frameworks de clase mundial (OKR, BSC, SCARF) para darte la mejor solución.</p>
+                <div class="axis-block">
+                    <h3>Ventas</h3>
+                    <p>Creamos un sistema comercial repetible, escalable y alineado.</p>
                 </div>
-                <div class="p-6 bg-white rounded-lg shadow-lg text-center">
-                    <div class="text-4xl mb-3">📈</div>
-                    <h3 class="text-xl font-bold mb-2">Cultura de Mejora</h3>
-                    <p>Instalamos un sistema de feedback e indicadores que le permite a tu empresa seguir creciendo sola, sin depender de nosotros.</p>
+                <div class="axis-block">
+                    <h3>Comunicación interna</h3>
+                    <p>Conectamos la cultura con la estrategia y generamos engagement real.</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-         <section class="mb-20">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div>
-                     <h2 class="text-3xl md:text-4xl font-bold">Los Problemas que Resolvemos</h2>
-                     <p class="mt-3 text-lg mb-6">Ayudamos a las empresas a superar los obstáculos más comunes que frenan su crecimiento.</p>
-                     <ul class="space-y-4">
-                        <li class="flex items-center text-lg p-3 bg-red-100 rounded-md"><span class="brand-text-dark text-2xl mr-4">✗</span>Estrategias que no se ejecutan.</li>
-                        <li class="flex items-center text-lg p-3 bg-red-100 rounded-md"><span class="brand-text-dark text-2xl mr-4">✗</span>Equipos de venta sin método ni foco.</li>
-                        <li class="flex items-center text-lg p-3 bg-red-100 rounded-md"><span class="brand-text-dark text-2xl mr-4">✗</span>Procesos desordenados y sin métricas.</li>
-                        <li class="flex items-center text-lg p-3 bg-red-100 rounded-md"><span class="brand-text-dark text-2xl mr-4">✗</span>Falta de alineación y propósito compartido.</li>
-                     </ul>
-                </div>
-                <div class="brand-bg-green p-8 rounded-lg shadow-lg text-center">
-                    <h3 class="text-3xl font-bold brand-text-dark">El Resultado:</h3>
-                    <p class="mt-4 text-xl brand-text-dark font-semibold">Convertimos la intención en ejecución. Equipos alineados, ventas con método y resultados que perduran en el tiempo.</p>
-                </div>
+    <section id="nuestro-metodo">
+        <div class="container">
+            <h2>Nuestro Método</h2>
+            <ul class="timeline"> <!-- Added timeline class -->
+                <li><h3>Fase 1: Diagnóstico + Estrategia</h3></li>
+                <li><h3>Fase 2: Diseño de procesos y sistemas</h3></li>
+                <li><h3>Fase 3: Ejecución colaborativa</h3></li>
+                <li><h3>Fase 4: Cierre + mejora continua</h3></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="problemas-resolvemos">
+        <div class="container">
+            <h2>Problemas que resolvemos</h2>
+            <ul class="checklist">
+                <li>Estrategias que no se ejecutan</li>
+                <li>Equipos de ventas sin foco</li>
+                <li>Cultura desalineada</li>
+                <li>Procesos lentos o invisibles</li>
+                <li>Comunicación interna desconectada</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="resultados-generamos">
+        <div class="container">
+            <h2>Resultados que generamos</h2>
+            <ul class="checklist">
+                <li>Empresas con visión clara y rumbo</li>
+                <li>Equipos comerciales con tracción</li>
+                <li>Cultura alineada y profesional</li>
+                <li>Tableros, procesos y mejoras instaladas</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 class="cta-phrase">¿Listo para transformar tu negocio?</h2>
+            <a href="#" id="contact-button" class="btn btn-cta">Agendá una reunión</a>
+            <img src="https://i.imgur.com/Sg9B3Mu.png" alt="WAU Business Consulting Logo">
+            <div class="inspirational-phrases">
+                <p>We are unstoppable</p>
+                <p class="impact">Convertimos visión en ejecución</p>
             </div>
-        </section>
+        </div>
+    </footer>
 
-
-        <section class="mb-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold">Nuestro Arsenal de Herramientas</h2>
-                <p class="mt-3 text-lg max-w-3xl mx-auto">Utilizamos una amplia gama de frameworks probados para diagnosticar, diseñar y ejecutar soluciones a medida.</p>
-            </div>
-            <div class="chart-container" style="height: 450px; max-height: 600px;">
-                <canvas id="toolsChart"></canvas>
-            </div>
-        </section>
-        
-        <footer class="text-center pt-12 border-t-2 border-gray-200">
-             <h2 class="text-3xl md:text-4xl font-bold">¿Para Quién es WAU?</h2>
-             <p class="mt-3 text-lg max-w-3xl mx-auto">Somos para empresas medianas en crecimiento que quieren profesionalizar su estrategia, ordenar sus procesos y están listas para ejecutar. No buscamos clientes que quieran un informe, buscamos socios para la acción.</p>
-             <div class="mt-8">
-                 <p class="text-4xl md:text-6xl font-black brand-text-dark uppercase tracking-wide">WAU.</p>
-                 <p class="text-2xl font-semibold brand-text-blue">We Are Unstoppable.</p>
-            </div>
-        </footer>
-
-    </div>
-
-    <script>
-        function wrapText(label) {
-            const maxLength = 16;
-            if (label.length <= maxLength) {
-                return label;
-            }
-            const words = label.split(' ');
-            let lines = [];
-            let currentLine = '';
-            words.forEach(word => {
-                if ((currentLine + ' ' + word).length > maxLength) {
-                    lines.push(currentLine);
-                    currentLine = word;
-                } else {
-                    currentLine = currentLine ? currentLine + ' ' + word : word;
-                }
-            });
-            lines.push(currentLine);
-            return lines;
-        }
-
-        const tooltipTitleCallback = (tooltipItems) => {
-            const item = tooltipItems[0];
-            let label = item.chart.data.labels[item.dataIndex];
-            if (Array.isArray(label)) {
-              return label.join(' ');
-            }
-            return label;
-        };
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const sistemasCtx = document.getElementById('sistemasChart').getContext('2d');
-            new Chart(sistemasCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Estrategia', 'Ventas', 'Comunicación Interna'],
-                    datasets: [{
-                        label: 'Ejes de WAU',
-                        data: [33.3, 33.3, 33.3],
-                        backgroundColor: ['#118AB2', '#06D6A0', '#FFD166'],
-                        borderColor: '#f8f9fa',
-                        borderWidth: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: { size: 14, weight: '600' }
-                            }
-                        },
-                        tooltip: {
-                            callbacks: { title: tooltipTitleCallback }
-                        }
-                    },
-                    cutout: '60%'
-                }
-            });
-
-            const toolsCtx = document.getElementById('toolsChart').getContext('2d');
-            const toolsData = {
-                labels: [
-                    'Balanced Scorecard', 'Strategy Map', 'OKRs', 'B2B Sales Playbooks', 
-                    'SCARF Model', 'Kaleidoscope', 'SIPOC', 'BPMN', 'Lean Six Sigma', 
-                    'PDCA', 'Kaizen', 'A3 Thinking', 'Ishikawa', '5 Porqués', 'KPI Tree',
-                    'Power BI', 'Google Looker Studio', 'OGSM', 'Gantt', 'RACI', 'CRM Audits', 
-                    'Buyer Personas', 'Customer Journey Maps', 'AIDA', 'eNPS', 
-                    'Organizational Network Analysis', 'Golden Circle'
-                ].map(wrapText),
-                datasets: [{
-                    label: 'Frameworks y Herramientas',
-                    data: [
-                        {x: 1, y: 8, r: 25}, {x: 3, y: 6, r: 20}, {x: 5, y: 9, r: 28}, {x: 8, y: 7, r: 30},
-                        {x: 2, y: 2, r: 26}, {x: 4, y: 4, r: 18}, {x: 6, y: 1, r: 15}, {x: 9, y: 3, r: 15},
-                        {x: 1.5, y: 4.5, r: 22}, {x: 3.5, y: 8.5, r: 16}, {x: 5.5, y: 3.5, r: 16}, {x: 7.5, y: 1.5, r: 18},
-                        {x: 9.5, y: 5.5, r: 19}, {x: 1, y: 1, r: 14}, {x: 3, y: 0.5, r: 20}, {x: 6, y: 5, r: 24},
-                        {x: 8.5, y: 9.5, r: 24}, {x: 1.2, y: 10, r: 17}, {x: 4, y: 11, r: 16}, {x: 7, y: 10.5, r: 15},
-                        {x: 2.5, y: 7.5, r: 19}, {x: 5, y: 0, r: 23}, {x: 7.5, y: 4, r: 26}, {x: 9.8, y: 1, r: 14},
-                        {x: 0.5, y: 3, r: 16}, {x: 3.5, y: 2, r: 28}, {x: 6.5, y: 8, r: 27}
-                    ],
-                    backgroundColor: [
-                        'rgba(255, 107, 107, 0.7)', 'rgba(255, 209, 102, 0.7)', 'rgba(6, 214, 160, 0.7)', 
-                        'rgba(17, 138, 178, 0.7)', 'rgba(7, 59, 76, 0.7)'
-                    ]
-                }]
-            };
-
-            new Chart(toolsCtx, {
-                type: 'bubble',
-                data: toolsData,
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                title: tooltipTitleCallback,
-                                label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    if (label) {
-                                        label += ': ';
-                                    }
-                                    const originalLabel = context.chart.data.labels[context.dataIndex];
-                                    if(Array.isArray(originalLabel)) {
-                                        label += originalLabel.join(' ');
-                                    } else {
-                                        label += originalLabel;
-                                    }
-                                    return label;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: { display: false, grid: { display: false } },
-                        y: { display: false, grid: { display: false } }
-                    }
-                }
-            });
-
-        });
-    </script>
-
+    <script src="script.js"></script>
 </body>
 </html>

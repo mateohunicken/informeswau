@@ -1,0 +1,419 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    --grafito-oscuro: #2C2C2C;
+    --beige-claro: #F9F7F3;
+    --verde-lima: #D9FF47;
+    --azul-intenso: #5064F5;
+    --rosa-neon: #FF4FB6;
+    --playfair: 'Playfair Display', serif;
+    --inter: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--inter);
+    background-color: var(--grafito-oscuro);
+    color: var(--beige-claro);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--playfair);
+    margin-bottom: 0.75em;
+    line-height: 1.2;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.5rem; text-align: center; }
+h3 { font-size: 1.8rem; }
+p { margin-bottom: 1em; }
+
+a {
+    color: var(--verde-lima);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Layout and Section Styling */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px; /* Side padding handled by container */
+}
+
+section {
+    padding: 60px 0; /* Vertical padding for sections */
+}
+
+#hero, #ejes-wau, #problemas-resolvemos, footer {
+    background-color: var(--grafito-oscuro);
+    color: var(--beige-claro);
+}
+
+#propuesta-valor,
+#como-lo-hacemos,
+#nuestro-metodo,
+#resultados-generamos {
+    background-color: var(--beige-claro);
+    color: var(--grafito-oscuro);
+}
+
+#propuesta-valor h2, #propuesta-valor p,
+#como-lo-hacemos h2, /* #como-lo-hacemos h3, #como-lo-hacemos p are handled by .icon-item rules */
+#nuestro-metodo h2, #nuestro-metodo h3, #nuestro-metodo p, #nuestro-metodo li,
+#resultados-generamos h2, #resultados-generamos p, #resultados-generamos ul.checklist li { /* Target li specifically */
+    color: var(--grafito-oscuro);
+}
+
+#como-lo-hacemos .icon-item h3, #como-lo-hacemos .icon-item p { /* Specific for icon items */
+    color: var(--grafito-oscuro);
+}
+
+
+#como-lo-hacemos .icon-placeholder {
+    color: var(--azul-intenso); /* Default placeholder color */
+}
+
+#nuestro-metodo .timeline li {
+    border-left-color: var(--azul-intenso);
+    background-color: #e9e7e3; /* Slightly off-beige for contrast */
+}
+
+#resultados-generamos ul.checklist li::before {
+    color: var(--azul-intenso);
+}
+
+#problemas-resolvemos ul.checklist li::before { /* Default for dark sections */
+    color: var(--verde-lima);
+}
+
+
+/* Button Styling */
+.btn {
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+    font-family: var(--inter);
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--verde-lima);
+    color: var(--grafito-oscuro);
+}
+
+.btn-primary:hover {
+    background-color: #c8ef3a;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--beige-claro);
+    border: 2px solid var(--azul-intenso);
+}
+
+.btn-secondary:hover {
+    background-color: var(--azul-intenso);
+    color: var(--beige-claro);
+    transform: translateY(-2px);
+}
+
+.btn-cta {
+    background-color: var(--rosa-neon);
+    color: var(--grafito-oscuro);
+    padding: 15px 35px;
+    font-size: 1.1rem;
+}
+
+.btn-cta:hover {
+    background-color: #f03da6;
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+#hero {
+    text-align: center;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px; /* Padding for hero content itself */
+}
+
+#hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--beige-claro);
+}
+
+#hero .subfrase {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    max-width: 750px;
+    margin: 20px auto 30px;
+    color: var(--beige-claro);
+    opacity: 0.9;
+}
+
+#hero .btn {
+    margin: 10px;
+}
+
+/* Propuesta Central de Valor */
+#propuesta-valor .container p { /* Target p within container for this section */
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+
+/* Cómo lo hacemos */
+#como-lo-hacemos .icon-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+#como-lo-hacemos .icon-item {
+    flex-basis: 220px;
+    text-align: center;
+    padding: 20px;
+}
+
+#como-lo-hacemos .icon-item .icon-placeholder {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+#como-lo-hacemos .icon-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* Los 3 Ejes WAU */
+#ejes-wau h2 {
+    margin-bottom: 40px;
+}
+
+#ejes-wau .axes-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+#ejes-wau .axis-block {
+    flex: 1;
+    min-width: 280px;
+    background-color: #383838; /* Slightly lighter than main dark for depth */
+    padding: 30px;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+#ejes-wau .axis-block:hover {
+    transform: translateY(-5px);
+}
+
+#ejes-wau .axis-block h3 {
+    color: var(--verde-lima);
+    font-size: 1.6rem;
+}
+
+/* Nuestro Método */
+#nuestro-metodo h2 {
+    margin-bottom: 40px;
+}
+
+#nuestro-metodo .timeline {
+    list-style: none;
+    padding-left: 0;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+#nuestro-metodo .timeline li {
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    border-left-width: 4px;
+    border-left-style: solid;
+    /* border-left-color is set by light/dark specific rule */
+    border-radius: 5px;
+    position: relative;
+    /* background-color is set by light/dark specific rule */
+}
+
+#nuestro-metodo .timeline li h3 { /* Renamed from .timeline-item h3 */
+    font-size: 1.4rem;
+    /* color is set by light/dark specific rule */
+}
+
+
+/* Problemas que resolvemos / Resultados que generamos */
+ul.checklist {
+    list-style: none;
+    padding-left: 0;
+    text-align: left;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+ul.checklist li {
+    padding: 12px 0;
+    border-bottom: 1px solid #444; /* Default for dark sections */
+    font-size: 1.1rem;
+}
+
+/* Specific for light sections */
+#propuesta-valor ul.checklist li,
+#resultados-generamos ul.checklist li {
+    border-bottom-color: #ddd;
+}
+
+
+ul.checklist li::before {
+    content: "✓";
+    margin-right: 12px;
+    font-weight: bold;
+    /* color is set by light/dark specific rules */
+}
+
+
+/* Footer / CTA Final */
+footer {
+    text-align: center;
+    padding: 50px 20px; /* Padding for footer content */
+}
+
+footer img {
+    max-width: 130px;
+    margin-bottom: 25px;
+}
+
+footer .cta-phrase {
+    font-size: 1.8rem;
+    font-family: var(--playfair);
+    margin-bottom: 25px;
+}
+
+footer .inspirational-phrases {
+    margin-top: 40px;
+}
+
+footer .inspirational-phrases p {
+    margin: 8px 0;
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+footer .inspirational-phrases p.impact {
+    color: var(--rosa-neon);
+    font-weight: bold;
+    font-style: normal;
+    opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    h1 { font-size: 2.8rem; }
+    h2 { font-size: 2.2rem; }
+    #hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+}
+
+@media (max-width: 768px) {
+    section { padding: 40px 0; }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.8rem; }
+
+    #hero {
+        min-height: auto;
+        padding: 60px 20px;
+    }
+    #hero h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+    #hero .subfrase { font-size: clamp(0.9rem, 3vw, 1.1rem); } /* Adjusted 2vw to 3vw for readability */
+
+    #como-lo-hacemos .icon-grid,
+    #ejes-wau .axes-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #como-lo-hacemos .icon-item,
+    #ejes-wau .axis-block {
+        flex-basis: auto;
+        width: 90%;
+        max-width: 380px;
+        margin-bottom: 25px; /* Ensure consistent spacing when stacked */
+    }
+
+    #ejes-wau .axis-block { padding: 25px; }
+
+    .btn, .btn-primary, .btn-secondary, .btn-cta {
+        width: calc(100% - 40px); /* Adjusted to work with container padding */
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+        display: block; /* Stack buttons */
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+
+    #hero .btn { /* Ensure hero buttons stack properly and are centered */
+        margin: 10px auto; /* Auto margins for centering when display:block */
+    }
+
+    #hero .btn:first-of-type {
+        margin-bottom: 15px;
+    }
+    #hero .btn + .btn { /* Reset left margin if display:block stacks them */
+      margin-left: auto;
+    }
+
+    ul.checklist {
+        padding: 0 15px; /* Ensure checklist is not edge-to-edge */
+    }
+}
+
+@media (max-width: 480px) {
+    html { font-size: 15px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.6rem; }
+
+    #hero h1 { font-size: clamp(1.8rem, 8vw, 2.2rem); }
+    #hero .subfrase { font-size: 0.9rem; }
+
+    #como-lo-hacemos .icon-item { padding: 15px; }
+    #como-lo-hacemos .icon-item .icon-placeholder { font-size: 2.5rem; }
+    #como-lo-hacemos .icon-item h3 { font-size: 1.3rem; }
+
+    #ejes-wau .axis-block { padding: 20px; }
+    #ejes-wau .axis-block h3 { font-size: 1.4rem; }
+
+    footer .cta-phrase { font-size: 1.5rem; }
+    footer .inspirational-phrases p { font-size: 1rem; }
+}
